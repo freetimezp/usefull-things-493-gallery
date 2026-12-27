@@ -1,14 +1,207 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
     <head>
         <meta charset="UTF-8" />
-        <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-        <title>usefull-things-493-gallery</title>
-    </head>
-    <body>
-        <div id="root"></div>
 
-        <script type="module" src="/src/main.jsx"></script>
+        <meta name="theme-color" content="#0b0b0d" />
+
+        <meta
+            name="description"
+            content="CHROMA / INK — An interactive fluid color experiment."
+        />
+
+        <title>CHROMA / INK — Fluid Color Experiment</title>
+
+        <!-- Google Fonts -->
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
+        <link
+            href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+            rel="stylesheet"
+        />
+
+        <!-- Styles -->
+        <link rel="stylesheet" href="./assets/css/style.css" />
+    </head>
+
+    <body>
+        <!-- ========================================
+            APPLICATION
+        ========================================= -->
+
+        <main class="app" id="app">
+            <!-- Background -->
+            <div class="background">
+                <img
+                    class="background__image"
+                    src="./assets/images/bg.jpg"
+                    alt="composition"
+                />
+
+                <div class="background__overlay"></div>
+            </div>
+
+            <!-- ========================================
+                FLUID CANVAS
+            ========================================= -->
+
+            <canvas
+                class="fluid-canvas"
+                id="fluid-canvas"
+                aria-hidden="true"
+            ></canvas>
+
+            <!-- ========================================
+                HEADER
+            ========================================= -->
+
+            <header class="header">
+                <a href="#" class="logo" aria-label="Chroma Ink home">
+                    <span class="logo__symbol">✳</span>
+
+                    <span class="logo__text"> CHROMA<span>/</span>INK </span>
+                </a>
+
+                <div class="header__center">
+                    <span class="header__indicator"></span>
+
+                    <span>INTERACTIVE EXPERIMENT 001</span>
+                </div>
+
+                <button
+                    class="header__menu"
+                    type="button"
+                    aria-label="Open settings"
+                >
+                    <span></span>
+                    <span></span>
+                </button>
+            </header>
+
+            <!-- ========================================
+                MAIN CONTENT
+            ========================================= -->
+
+            <section class="hero">
+                <div class="hero__content">
+                    <span class="hero__eyebrow">
+                        DIGITAL LIQUID STUDY — 2026
+                    </span>
+
+                    <h1 class="hero__title">
+                        COLOR
+                        <span>IN</span>
+                        <br />
+                        MOTION<span class="hero__dot">.</span>
+                    </h1>
+
+                    <p class="hero__description">
+                        An exploration of color, movement and fluid dynamics.
+                        Move your cursor and let the colors come alive.
+                    </p>
+
+                    <div class="hero__instruction">
+                        <span class="hero__instruction-icon">
+                            <span></span>
+                        </span>
+
+                        <span>MOVE YOUR CURSOR TO EXPLORE</span>
+                    </div>
+                </div>
+
+                <!-- Coordinates -->
+                <div class="hero__coordinates">
+                    <span>COORDINATES</span>
+
+                    <span id="coordinates">0000 : 0000</span>
+                </div>
+            </section>
+
+            <!-- ========================================
+                FOOTER
+            ========================================= -->
+
+            <footer class="footer">
+                <div class="footer__left">
+                    <span class="footer__label">EXPERIMENT</span>
+
+                    <span class="footer__value">NO. 001</span>
+                </div>
+
+                <div class="footer__center">
+                    <span class="footer__label">ENGINE</span>
+
+                    <span class="footer__value">WEBGL / THREE.JS</span>
+                </div>
+
+                <div class="footer__right">
+                    <span class="footer__label">STATUS</span>
+
+                    <span class="footer__status">
+                        <span></span>
+                        READY
+                    </span>
+                </div>
+            </footer>
+
+            <!-- ========================================
+                CUSTOM CURSOR
+            ========================================= -->
+
+            <div class="cursor" id="cursor" aria-hidden="true">
+                <div class="cursor__outer"></div>
+
+                <div class="cursor__inner"></div>
+            </div>
+
+            <!-- ========================================
+                SETTINGS PANEL
+            ========================================= -->
+
+            <aside class="settings" id="settings">
+                <div class="settings__header">
+                    <span>EXPERIMENT SETTINGS</span>
+
+                    <button
+                        class="settings__close"
+                        type="button"
+                        aria-label="Close settings"
+                    >
+                        ×
+                    </button>
+                </div>
+
+                <div class="settings__content">
+                    <div class="settings__item">
+                        <span>FLUID SIMULATION</span>
+
+                        <span class="settings__value">INITIALIZING</span>
+                    </div>
+
+                    <div class="settings__item">
+                        <span>COLOR DETECTION</span>
+
+                        <span class="settings__value">AUTO</span>
+                    </div>
+
+                    <div class="settings__item">
+                        <span>INTERACTION</span>
+
+                        <span class="settings__value">MOUSE / TOUCH</span>
+                    </div>
+                </div>
+            </aside>
+
+            <!-- Overlay -->
+            <div class="settings-overlay" id="settings-overlay"></div>
+        </main>
+
+        <!-- Three.js -->
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+
+        <!-- Application -->
+        <script type="module" src="./assets/js/main.js"></script>
     </body>
 </html>
