@@ -126,6 +126,17 @@ a {
     animation: backgroundReveal 2s ease both;
 }
 
+.background video {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+
+    pointer-events: none;
+    object-fit: cover;
+
+    opacity: 0.15;
+}
+
 .background__overlay {
     position: absolute;
     inset: 0;
