@@ -1,6 +1,5 @@
 /* =========================================
-   CHROMA / INK
-   PART 03 — APPLICATION CORE
+   CHROMA / INK — APPLICATION CORE
 ========================================= */
 
 import { CONFIG } from "./config.js";
@@ -8,7 +7,7 @@ import { CONFIG } from "./config.js";
 import { FluidEngine } from "./fluid.js";
 
 /* =========================================
-   01. DOM ELEMENTS
+    DOM ELEMENTS
 ========================================= */
 
 const DOM = {
@@ -24,7 +23,7 @@ const DOM = {
 };
 
 /* =========================================
-   02. APPLICATION STATE
+    APPLICATION STATE
 ========================================= */
 
 const STATE = {
@@ -61,7 +60,7 @@ const STATE = {
 };
 
 /* =========================================
-   03. COLOR UTILITIES
+    COLOR UTILITIES
 ========================================= */
 
 const ColorUtils = {
@@ -124,7 +123,7 @@ const ColorUtils = {
 };
 
 /* =========================================
-   04. BACKGROUND COLOR SAMPLER
+    BACKGROUND COLOR SAMPLER
 ========================================= */
 
 class ColorSampler {
@@ -296,7 +295,7 @@ class ColorSampler {
 }
 
 /* =========================================
-   05. POINTER ENGINE
+    POINTER ENGINE
 ========================================= */
 
 class PointerEngine {
@@ -388,7 +387,7 @@ class PointerEngine {
         const smoothing = CONFIG.pointer.smoothing;
 
         // =========================================
-        // 01. SMOOTH POINTER POSITION
+        // SMOOTH POINTER POSITION
         // =========================================
 
         pointer.x = ColorUtils.lerp(pointer.x, pointer.targetX, smoothing);
@@ -396,14 +395,14 @@ class PointerEngine {
         pointer.y = ColorUtils.lerp(pointer.y, pointer.targetY, smoothing);
 
         // =========================================
-        // 02. UPDATE CUSTOM CURSOR
+        // UPDATE CUSTOM CURSOR
         // =========================================
 
         DOM.cursor.style.left = `${pointer.x}px`;
         DOM.cursor.style.top = `${pointer.y}px`;
 
         // =========================================
-        // 03. CALCULATE POINTER VELOCITY
+        // CALCULATE POINTER VELOCITY
         // =========================================
 
         const deltaX = pointer.x - pointer.previousX;
@@ -425,7 +424,7 @@ class PointerEngine {
         }
 
         // =========================================
-        // 04. SAMPLE BACKGROUND COLOR
+        // SAMPLE BACKGROUND COLOR
         // =========================================
 
         if (pointer.active && this.sampler.ready) {
@@ -450,7 +449,7 @@ class PointerEngine {
 }
 
 /* =========================================
-   06. COLOR ENGINE
+    COLOR ENGINE
 ========================================= */
 
 class ColorEngine {
@@ -493,7 +492,7 @@ class ColorEngine {
 }
 
 /* =========================================
-   07. SETTINGS CONTROLLER
+    SETTINGS CONTROLLER
 ========================================= */
 
 class SettingsController {
@@ -622,7 +621,7 @@ class ChromaInk {
 }
 
 /* =========================================
-   09. INITIALIZATION
+    INITIALIZATION
 ========================================= */
 
 function init() {

@@ -1,12 +1,11 @@
 /* =========================================
-   CHROMA / INK
-   PART 05 — ADVANCED FLUID PHYSICS
+   CHROMA / INK — ADVANCED FLUID PHYSICS
 ========================================= */
 
 import { CONFIG } from "./config.js";
 
 /* =========================================
-   01. SHARED VERTEX SHADER
+    SHARED VERTEX SHADER
 ========================================= */
 
 const VERTEX_SHADER = `
@@ -26,7 +25,7 @@ const VERTEX_SHADER = `
 `;
 
 /* =========================================
-   02. VELOCITY ADVECTION
+    VELOCITY ADVECTION
 ========================================= */
 
 const VELOCITY_SHADER = `
@@ -315,7 +314,7 @@ const VELOCITY_SHADER = `
 `;
 
 /* =========================================
-   03. CURL / VORTICITY CALCULATION
+    CURL / VORTICITY CALCULATION
 ========================================= */
 
 const CURL_SHADER = `
@@ -376,7 +375,7 @@ const CURL_SHADER = `
 `;
 
 /* =========================================
-   04. VORTICITY CONFINEMENT
+    VORTICITY CONFINEMENT
 ========================================= */
 
 const VORTICITY_SHADER = `
@@ -486,7 +485,7 @@ const VORTICITY_SHADER = `
 `;
 
 /* =========================================
-   05. DIVERGENCE CALCULATION
+    DIVERGENCE CALCULATION
 ========================================= */
 
 const DIVERGENCE_SHADER = `
@@ -549,7 +548,7 @@ const DIVERGENCE_SHADER = `
 `;
 
 /* =========================================
-   06. PRESSURE SOLVER — JACOBI ITERATION
+    PRESSURE SOLVER — JACOBI ITERATION
 ========================================= */
 
 const PRESSURE_SHADER = `
@@ -624,7 +623,7 @@ const PRESSURE_SHADER = `
 `;
 
 /* =========================================
-   07. GRADIENT SUBTRACTION
+    GRADIENT SUBTRACTION
 ========================================= */
 
 const GRADIENT_SHADER = `
@@ -698,7 +697,7 @@ const GRADIENT_SHADER = `
 `;
 
 /* =========================================
-   08. DYE ADVECTION
+    DYE ADVECTION
 ========================================= */
 
 const DYE_SHADER = `
@@ -795,8 +794,6 @@ const DYE_SHADER = `
         uTexelSize * 0.5,
         1.0 - uTexelSize * 0.5
     );
-
-
 
 
     // =========================================
@@ -923,7 +920,7 @@ const DYE_SHADER = `
 `;
 
 /* =========================================
-   09. ADVANCED PIGMENT DISPLAY
+    ADVANCED PIGMENT DISPLAY
 ========================================= */
 
 const DISPLAY_SHADER = `
@@ -1358,7 +1355,7 @@ const DISPLAY_SHADER = `
 `;
 
 /* =========================================
-   10. FLUID ENGINE
+    FLUID ENGINE
 ========================================= */
 
 export class FluidEngine {
@@ -1475,8 +1472,8 @@ export class FluidEngine {
     }
 
     /* =====================================
-   ADAPTIVE QUALITY DETECTION
-===================================== */
+        ADAPTIVE QUALITY DETECTION
+    ===================================== */
 
     configureQuality() {
         const performanceConfig = CONFIG.performance;
@@ -2080,7 +2077,7 @@ export class FluidEngine {
             1.0 - Math.pow(1.0 - CONFIG.vortex.response, deltaTime * 60.0);
 
         // =========================================
-        // 01. DECAY ALL EXISTING SOURCES
+        // DECAY ALL EXISTING SOURCES
         // =========================================
 
         const decay = Math.pow(CONFIG.vortex.memory, deltaTime * 60.0);
@@ -2106,7 +2103,7 @@ export class FluidEngine {
         }
 
         // =========================================
-        // 02. FIND OR CREATE CURRENT SOURCE
+        // FIND OR CREATE CURRENT SOURCE
         // =========================================
 
         if (!isMoving) return;
@@ -2142,7 +2139,7 @@ export class FluidEngine {
         }
 
         // =========================================
-        // 03. UPDATE SOURCE DIRECTION
+        // UPDATE SOURCE DIRECTION
         // =========================================
 
         const targetVelocityX = (pointer.velocityX * 60.0) / this.width;
@@ -2154,7 +2151,7 @@ export class FluidEngine {
         source.velocityY += (targetVelocityY - source.velocityY) * response;
 
         // =========================================
-        // 04. UPDATE SOURCE STRENGTH
+        // UPDATE SOURCE STRENGTH
         // =========================================
 
         const targetStrength = Math.min(movement / 8.0, 1.0);
@@ -2162,7 +2159,7 @@ export class FluidEngine {
         source.strength += (targetStrength - source.strength) * response;
 
         // =========================================
-        // 05. UPDATE SOURCE POSITION
+        // UPDATE SOURCE POSITION
         // =========================================
 
         source.x += (x - source.x) * response;
@@ -2184,7 +2181,7 @@ export class FluidEngine {
     }
 
     /* =====================================
-       11. VELOCITY ADVECTION
+        VELOCITY ADVECTION
     ===================================== */
 
     updateVelocity(deltaTime) {
@@ -2208,7 +2205,7 @@ export class FluidEngine {
     }
 
     /* =====================================
-       12. CURL CALCULATION
+        CURL CALCULATION
     ===================================== */
 
     calculateCurl() {
@@ -2220,7 +2217,7 @@ export class FluidEngine {
     }
 
     /* =====================================
-       13. VORTICITY CONFINEMENT
+        VORTICITY CONFINEMENT
     ===================================== */
 
     applyVorticity(deltaTime) {
@@ -2242,7 +2239,7 @@ export class FluidEngine {
     }
 
     /* =====================================
-       14. DIVERGENCE
+        DIVERGENCE
     ===================================== */
 
     calculateDivergence() {
@@ -2254,7 +2251,7 @@ export class FluidEngine {
     }
 
     /* =====================================
-       15. PRESSURE SOLVER
+        PRESSURE SOLVER
     ===================================== */
 
     solvePressure() {
@@ -2286,7 +2283,7 @@ export class FluidEngine {
     }
 
     /* =====================================
-       16. VELOCITY PROJECTION
+        VELOCITY PROJECTION
     ===================================== */
 
     projectVelocity() {
@@ -2308,7 +2305,7 @@ export class FluidEngine {
     }
 
     /* =====================================
-       17. DYE SIMULATION
+        DYE SIMULATION
     ===================================== */
 
     updateDye(deltaTime) {
@@ -2334,7 +2331,7 @@ export class FluidEngine {
     }
 
     /* =====================================
-       18. POINTER INPUT
+        POINTER INPUT
     ===================================== */
 
     setInput(pointer, color) {
@@ -2452,7 +2449,7 @@ export class FluidEngine {
     }
 
     /* =========================================
-    19. FINAL PIGMENT DISPLAY
+        FINAL PIGMENT DISPLAY
     ========================================= */
 
     render() {
@@ -2496,8 +2493,8 @@ export class FluidEngine {
     }
 
     /* =========================================
-   INTERACTION CONTROLLER
-========================================= */
+        INTERACTION CONTROLLER
+    ========================================= */
 
     updateInteraction(deltaTime) {
         const pointer = this.pointer;
@@ -2557,7 +2554,7 @@ export class FluidEngine {
     }
 
     /* =====================================
-       20. UPDATE PIPELINE
+        UPDATE PIPELINE
     ===================================== */
 
     update(time = performance.now()) {
@@ -2632,7 +2629,7 @@ export class FluidEngine {
     }
 
     /* =====================================
-       21. RESIZE
+        RESIZE
     ===================================== */
 
     resize() {
@@ -2654,7 +2651,7 @@ export class FluidEngine {
     }
 
     /* =====================================
-       22. CLEANUP
+        CLEANUP
     ===================================== */
 
     destroy() {

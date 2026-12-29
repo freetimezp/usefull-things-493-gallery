@@ -1,6 +1,5 @@
 /* =========================================
-   CHROMA / INK
-   PART 03 — CONFIGURATION
+   CHROMA / INK — CONFIGURATION
 ========================================= */
 
 export const CONFIG = {
